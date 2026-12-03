@@ -25,7 +25,7 @@ jobs:
           - { ruby: "4.0", rubyopt: "--zjit", advisory: true }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ruby/setup-ruby@95ef2b042f9d7a56d8268cba8559e2842e2ad01b # v1.321.0
+      - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
@@ -61,7 +61,8 @@ jobs:
 
   test-32bit:
     name: test (${{ matrix.ruby }} · 32-bit)
-    runs-on: ubuntu-latest
+    # may revert to ubuntu-latest once actions/runner-images#14790 is fixed
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
