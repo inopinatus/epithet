@@ -4,14 +4,7 @@ require 'bundler/setup'
 require 'bundler/gem_tasks'
 require 'rake/testtask'
 
-task :configure_ruby_box do
-  next unless defined?(Ruby::Box) && Ruby::Box.enabled?
-
-  ENV['RUBYOPT'] = [ENV.fetch('RUBYOPT', nil), '--disable-gems'].compact.join(' ')
-end
-
 Rake::TestTask.new do |t|
-  t.deps << :configure_ruby_box
   t.libs << 'lib'
   t.libs << 'test'
   t.test_files = FileList['test/**/*_test.rb']
